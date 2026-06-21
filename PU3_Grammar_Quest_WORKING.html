@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PU3 Grammar Quest 可点击版</title>
+<style>
+:root{--blue:#2563eb;--dark:#0f172a;--green:#16a34a;--red:#ef4444;--yellow:#facc15;--purple:#7c3aed;--soft:#f8fafc}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,'Microsoft YaHei',sans-serif;background:linear-gradient(135deg,#dbeafe,#fff7ed,#fce7f3);color:var(--dark);min-height:100vh}.wrap{max-width:1100px;margin:0 auto;padding:20px}.top{background:linear-gradient(90deg,#1d4ed8,#38bdf8);border-radius:26px;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:14px;align-items:center;box-shadow:0 12px 30px #2563eb44}.brand{display:flex;align-items:center;gap:14px}.logo{width:54px;height:54px;border-radius:18px;background:#fff;color:#1d4ed8;display:grid;place-items:center;font-weight:900;font-size:26px}h1{margin:0;font-size:32px}.sub{opacity:.95}.pill{display:inline-block;background:#ffffff33;border-radius:99px;padding:8px 12px;font-weight:900;margin-left:6px}.panel{background:#ffffffee;border-radius:26px;margin-top:20px;padding:24px;box-shadow:0 16px 42px #0f172a22}.screen{display:none}.screen.active{display:block}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.hero h2{font-size:44px;line-height:1.05;margin:0 0 10px}.hero h2 span{color:var(--blue)}.lead{font-size:20px;line-height:1.7}.btn{border:0;border-radius:18px;padding:14px 22px;font-size:18px;font-weight:900;cursor:pointer;background:var(--blue);color:white;box-shadow:0 8px 18px #2563eb44;margin:6px}.btn:active{transform:scale(.98)}.btn.dark{background:var(--dark)}.btn.green{background:var(--green)}.btn.yellow{background:var(--yellow);color:#172554}.btn.red{background:var(--red)}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:20px;padding:16px}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.lv{padding:10px;border-radius:15px;background:#e2e8f0;text-align:center;font-weight:900}.lv.now{background:#fde68a;box-shadow:inset 0 0 0 3px #f59e0b}.lv.done{background:#bbf7d0;color:#14532d}.game{display:grid;grid-template-columns:250px 1fr;gap:18px}.side{background:#f8fafc;border-radius:22px;padding:16px}.monster{text-align:center;font-size:70px}.hpBox{height:24px;background:#e2e8f0;border-radius:99px;overflow:hidden}.hp{height:100%;background:linear-gradient(90deg,#ef4444,#f97316);width:100%;transition:.25s}.stat{display:flex;justify-content:space-between;border-bottom:1px dashed #cbd5e1;padding:10px 0;font-weight:800}.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:99px;padding:8px 13px;font-weight:900}.q{font-size:34px;font-weight:900;line-height:1.25;margin:18px 0}.hint{color:#64748b;font-size:17px;margin-top:-8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opt{background:white;border:3px solid #dbeafe;border-radius:20px;padding:18px;min-height:78px;font-size:21px;font-weight:900;text-align:left;cursor:pointer}.opt:hover{border-color:#60a5fa;background:#eff6ff}.opt.ok{background:#dcfce7;border-color:#22c55e}.opt.no{background:#fee2e2;border-color:#ef4444}.feedback{min-height:38px;font-size:24px;font-weight:900;margin-top:16px}.explain{display:none;background:#f8fafc;border-radius:16px;padding:13px;line-height:1.55;font-size:17px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.miniGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mini{background:#fff;border:2px dashed #93c5fd;border-radius:18px;padding:14px;text-align:center;min-height:90px;font-weight:900;display:grid;place-items:center}.final{text-align:center}.trophy{font-size:90px}.small{font-size:14px;color:#64748b}.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:900;display:none;z-index:9}.conf{position:fixed;top:-12px;width:9px;height:9px;background:#facc15;animation:fall 2.5s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}@media(max-width:850px){.top,.hero,.game{display:block}.opts,.cards{grid-template-columns:1fr}.levels{grid-template-columns:repeat(2,1fr)}.miniGrid{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}.hero h2{font-size:34px}.q{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast">Saved</div>
+<div class="wrap">
+ <div class="top"><div class="brand"><div class="logo">J</div><div><h1>PU3 Grammar Quest</h1><div class="sub">Jimmysia · 交互式课堂语法闯关游戏</div></div></div><div><span class="pill">⭐ <b id="scoreTop">0</b></span><span class="pill">🔑 <b id="keysTop">0</b></span></div></div>
+ <section id="start" class="screen active panel">
+  <div class="hero"><div><h2>把知识点变成<br><span>课堂闯关游戏</span></h2><p class="lead">适合投屏、分组抢答、个人挑战。答对获得分数和钥匙，最后击败 Grammar Monster。</p><button class="btn green" id="startBtn">▶ 开始游戏</button><button class="btn dark" id="teacherBtn">🧰 Teacher Tools</button><button class="btn yellow" id="printBtn">🖨 打印题卡</button><p class="small">建议：用 Chrome / Edge / Safari 打开这个 HTML 文件。所有按钮都在本地运行，不需要联网。</p></div><div class="cards"><div class="card"><b>🟢 Warm-up</b><br>快速选择题</div><div class="card"><b>🕵 Detective</b><br>易错点纠错</div><div class="card"><b>🔑 Escape Room</b><br>答题拿钥匙</div><div class="card"><b>👾 Boss Battle</b><br>血条挑战</div></div></div>
+ </section>
+ <section id="game" class="screen panel">
+  <div class="levels" id="levels"></div>
+  <div class="game" style="margin-top:16px"><aside class="side"><div class="monster" id="monster">👾</div><b>Grammar Monster HP</b><div class="hpBox"><div class="hp" id="hp"></div></div><div class="stat"><span>Score</span><span id="scoreSide">0</span></div><div class="stat"><span>Keys</span><span id="keysSide">0</span></div><div class="stat"><span>Question</span><span id="progress">1/20</span></div><button class="btn red" id="resetBtn">重新开始</button></aside><main><span class="badge" id="cat">Category</span><div class="q" id="question">Question</div><div class="hint" id="hint"></div><div class="opts" id="opts"></div><div class="feedback" id="feedback"></div><div class="explain" id="explain"></div><div class="row"><button class="btn dark" id="prevBtn">← 上一题</button><button class="btn" id="nextBtn">下一题 →</button></div></main></div>
+ </section>
+ <section id="teacher" class="screen panel"><h2>Teacher Tools</h2><div class="miniGrid"><button class="btn green" id="teamA">Team A +1</button><button class="btn green" id="teamB">Team B +1</button><button class="btn yellow" id="bonus">Lucky Bonus +2</button><button class="btn red" id="minus">Oops -1</button></div><h3>课堂玩法</h3><p>1. 分成2-4组。2. 每组轮流答题或抢答。3. 答对加分并获得钥匙。4. 最后一题打Boss。5. 用 Teacher Tools 控制额外加分。</p><button class="btn" id="backStart1">返回首页</button></section>
+ <section id="print" class="screen panel"><h2>Printable Question Cards</h2><div id="printCards" class="miniGrid"></div><button class="btn" id="backStart2">返回首页</button></section>
+ <section id="finish" class="screen panel final"><div class="trophy">🏆</div><h2>Victory!</h2><p class="lead">你们击败了 Grammar Monster！</p><p>Final Score: <b id="finalScore">0</b> · Keys: <b id="finalKeys">0</b></p><button class="btn green" id="playAgain">再玩一次</button></section>
+</div>
+<script>
+(function(){
+'use strict';
+const questions=[
+{cat:'量词单复数',q:'Choose the correct phrase.',hint:'单复数看量词，不看后面的不可数名词。',opts:['two glass of juice','two glasses of juice','two juices glass','two glass juices'],ans:1,exp:'juice 不加 s；glass 是量词，two 后面要用 glasses。'},
+{cat:'量词单复数',q:'How much ___ two pairs of jeans?',hint:'看 pairs。',opts:['is','are','am','be'],ans:1,exp:'two pairs 是复数，所以用 are。'},
+{cat:'选择疑问句',q:'Do you like red ones or green ones?',hint:'带 or 的选择疑问句不要回答 Yes / No。',opts:['Yes, I do.','No, I don’t.','I like red ones.','Yes, green.'],ans:2,exp:'or 问句是在二选一，直接选择回答。'},
+{cat:'感官句型',q:'How does the cake taste?',hint:'taste / feel / smell 的回答。',opts:['It’s sweet.','They’re sweet.','It sweet.','It tastes.'],ans:0,exp:'单数 the cake，用 It’s sweet.。'},
+{cat:'one / ones',q:'Do you like the blue ___ or the yellow ___?',hint:'复数用 ones。',opts:['one / one','ones / ones','one / ones','ones / one'],ans:1,exp:'这里指复数物品，所以用 ones。'},
+{cat:'反义词',q:'The opposite of rough is ___.',hint:'rough = 粗糙的。',opts:['soft','smooth','sharp','quiet'],ans:1,exp:'rough 的反义词是 smooth。'},
+{cat:'Here comes',q:'Here ___ two men.',hint:'动词跟后面的名词。',opts:['comes','come','coming','is coming'],ans:1,exp:'two men 是复数，所以用 Here come。'},
+{cat:'play 搭配',q:'Which one is correct?',hint:'乐器有 the，球类/棋类没有 the。',opts:['play the chess','play chess','play the ping-pong','play the cards'],ans:1,exp:'chess 前不加 the。'},
+{cat:'大小写',q:'Which one should use capital letters?',hint:'专有节日名称要大写。',opts:['a festival','dragon boat races','the Spring Festival','listen to the music'],ans:2,exp:'the Spring Festival 是专有节日名称。'},
+{cat:'-ing 变形',q:'chat → ?',hint:'需要双写尾字母再加 -ing。',opts:['chating','chatting','chattingg','chateing'],ans:1,exp:'chat 变 chatting。'},
+{cat:'名词复数',q:'story → ?',hint:'辅音 + y，变 y 为 i + es。',opts:['storys','stories','storyes','storise'],ans:1,exp:'story 的复数是 stories。'},
+{cat:'名词复数',q:'knife → ?',hint:'f/fe 变 ves。',opts:['knifes','knives','knifees','knivs'],ans:1,exp:'knife 的复数是 knives。'},
+{cat:'现在进行时',q:'Look! The children ___ in the park.',hint:'Look! 是现在进行时标志。',opts:['play','plays','are playing','is playing'],ans:2,exp:'The children 是复数，用 are playing。'},
+{cat:'时间表达',q:'7:45 can be said as ___.',hint:'差一刻到八点。',opts:['a quarter past seven','half past seven','a quarter to eight','seven fourteen-five'],ans:2,exp:'7:45 = a quarter to eight。'},
+{cat:'It’s time',q:'It’s time ___ have class.',hint:'to + 动词原形。',opts:['for','to','at','in'],ans:1,exp:'It’s time to + 动词原形。'},
+{cat:'日期/星期',q:'Question: 今天星期几？',hint:'问星期几。',opts:['What day is it today?','What’s the date today?','What time is it?','How is today?'],ans:0,exp:'What day 问星期几；date 问日期。'},
+{cat:'时间介词',q:'Choose: ___ Tuesday night',hint:'具体某一天的早中晚用 on。',opts:['in','on','at','to'],ans:1,exp:'on Tuesday night。'},
+{cat:'some / any',q:'Change into question: Do you have ___ milk?',hint:'疑问句 some 变 any。',opts:['some','any','a','many'],ans:1,exp:'一般疑问句中通常 some → any。'},
+{cat:'动词搭配',q:'I would like ___ swimming.',hint:'would like 后面接 to do。',opts:['go','to go','going','goes'],ans:1,exp:'would like to do。'},
+{cat:'固定短语',q:'Don’t be late ___ school.',hint:'固定搭配。',opts:['to','for','at','in'],ans:1,exp:'be late for school。'}
+];
+let idx=0,score=0,keys=0,hp=100,locked=false;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function update(){['scoreTop','scoreSide'].forEach(id=>$(id).textContent=score);['keysTop','keysSide'].forEach(id=>$(id).textContent=keys);$('hp').style.width=Math.max(0,hp)+'%';$('progress').textContent=(idx+1)+'/'+questions.length;renderLevels()}
+function renderLevels(){const box=$('levels');box.innerHTML='';for(let i=0;i<questions.length;i++){const d=document.createElement('div');d.className='lv '+(i<idx?'done':i===idx?'now':'');d.textContent=i<19?(i+1):'Boss';box.appendChild(d)}}
+function renderQ(){locked=false;const x=questions[idx];$('cat').textContent=x.cat;$('question').textContent=x.q;$('hint').textContent=x.hint;$('feedback').textContent='';$('explain').style.display='none';$('explain').textContent=x.exp;$('monster').textContent=idx===questions.length-1?'🐲':'👾';const opts=$('opts');opts.innerHTML='';x.opts.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+i)+'. '+t;b.addEventListener('click',()=>answer(i,b));opts.appendChild(b)});update()}
+function answer(i,btn){if(locked)return;locked=true;const x=questions[idx];document.querySelectorAll('.opt').forEach((b,n)=>{if(n===x.ans)b.classList.add('ok'); if(n===i&&n!==x.ans)b.classList.add('no')});if(i===x.ans){score+=10;keys+=1;hp-=idx===questions.length-1?30:6;$('feedback').textContent='✅ Correct! +10 points +1 key';pop()}else{score=Math.max(0,score-2);$('feedback').textContent='❌ Try again next time! -2 points'}$('explain').style.display='block';update();if(idx===questions.length-1&&hp<=0)setTimeout(finish,700)}
+function next(){if(idx<questions.length-1){idx++;renderQ()}else{finish()}}
+function prev(){if(idx>0){idx--;renderQ()}}
+function reset(){idx=0;score=0;keys=0;hp=100;renderQ();show('game')}
+function finish(){$('finalScore').textContent=score;$('finalKeys').textContent=keys;show('finish');for(let i=0;i<50;i++)confetti()}
+function pop(){for(let i=0;i<12;i++)confetti()}
+function confetti(){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=['#facc15','#60a5fa','#fb7185','#34d399','#a78bfa'][Math.floor(Math.random()*5)];document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',900)}
+function printCards(){const box=$('printCards');box.innerHTML='';questions.forEach((x,i)=>{const c=document.createElement('div');c.className='mini';c.innerHTML='<div>Q'+(i+1)+'<br>'+x.cat+'<br><br>'+x.q+'</div>';box.appendChild(c)});show('print')}
+$('startBtn').addEventListener('click',()=>{renderQ();show('game')});$('teacherBtn').addEventListener('click',()=>show('teacher'));$('printBtn').addEventListener('click',printCards);$('resetBtn').addEventListener('click',reset);$('nextBtn').addEventListener('click',next);$('prevBtn').addEventListener('click',prev);$('backStart1').addEventListener('click',()=>show('start'));$('backStart2').addEventListener('click',()=>show('start'));$('playAgain').addEventListener('click',reset);$('teamA').addEventListener('click',()=>{score++;update();toast('Team A +1')});$('teamB').addEventListener('click',()=>{score++;update();toast('Team B +1')});$('bonus').addEventListener('click',()=>{score+=2;update();toast('Lucky Bonus +2')});$('minus').addEventListener('click',()=>{score=Math.max(0,score-1);update();toast('Oops -1')});
+renderQ();
+})();
+</script>
+</body>
+</html>
